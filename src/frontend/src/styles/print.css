@@ -1,0 +1,354 @@
+/* OcuScreen+ Print Stylesheet
+   Loaded globally; rules only activate in @media print context.
+   On screen: the #ocuscreen-printable element is hidden unless printing.
+   On print: everything except #ocuscreen-printable is hidden.
+*/
+
+/* ── Screen: hide print-only content ─────────────────────────────────────── */
+#ocuscreen-printable {
+  display: none;
+}
+
+/* ── Print: invert visibility ─────────────────────────────────────────────── */
+@media print {
+  /* Hide all normal app chrome */
+  body > #root {
+    display: none !important;
+  }
+
+  /* Show the print root container and the portalled report inside it */
+  #ocuscreen-print-root {
+    display: block !important;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #fff;
+    z-index: 9999;
+  }
+
+  /* Show the printable report rendered via portal */
+  #ocuscreen-printable {
+    display: block !important;
+    position: relative;
+    width: 100%;
+    background: #fff;
+    color: #111;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 10pt;
+    line-height: 1.5;
+    padding: 0;
+    margin: 0;
+  }
+
+  /* Force color backgrounds and text to print */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* ── Header ───────────────────────────────────────────────────────────── */
+  .print-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 16pt 24pt 12pt;
+    border-bottom: 2pt solid #312e81;
+    background: #eef2ff;
+    margin-bottom: 0;
+  }
+
+  .print-logo-row {
+    display: flex;
+    flex-direction: column;
+    gap: 2pt;
+  }
+
+  .print-logo-text {
+    font-family: "Arial", sans-serif;
+    font-size: 18pt;
+    font-weight: 700;
+    color: #312e81;
+    letter-spacing: -0.5pt;
+  }
+
+  .print-logo-sub {
+    font-size: 8pt;
+    color: #6b7280;
+    font-family: Arial, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.5pt;
+  }
+
+  .print-report-meta {
+    text-align: right;
+  }
+
+  .print-report-title {
+    font-size: 11pt;
+    font-weight: 600;
+    color: #111827;
+    font-family: Arial, sans-serif;
+    margin: 0 0 2pt;
+  }
+
+  .print-report-date {
+    font-size: 8pt;
+    color: #6b7280;
+    font-family: Arial, sans-serif;
+    margin: 0;
+  }
+
+  /* ── Record section ───────────────────────────────────────────────────── */
+  .print-record-section {
+    padding: 16pt 24pt;
+    border-bottom: 1pt solid #e5e7eb;
+    page-break-inside: avoid;
+  }
+
+  .print-record-section + .print-record-section {
+    border-top: 2pt solid #e5e7eb;
+    margin-top: 0;
+  }
+
+  .print-section-label {
+    font-family: Arial, sans-serif;
+    font-size: 13pt;
+    font-weight: 700;
+    color: #312e81;
+    margin: 0 0 8pt;
+    padding-bottom: 4pt;
+    border-bottom: 1pt solid #c7d2fe;
+  }
+
+  .print-meta-row {
+    display: flex;
+    align-items: center;
+    gap: 12pt;
+    margin-bottom: 10pt;
+    font-family: Arial, sans-serif;
+    font-size: 8.5pt;
+    color: #374151;
+  }
+
+  .print-badge-cal {
+    background: #dcfce7;
+    color: #166534;
+    padding: 1pt 6pt;
+    border-radius: 3pt;
+    font-size: 7.5pt;
+    font-weight: 600;
+    border: 0.5pt solid #bbf7d0;
+  }
+
+  /* ── Thumbnail ─────────────────────────────────────────────────────────── */
+  .print-thumb-wrap {
+    float: right;
+    margin: 0 0 8pt 12pt;
+  }
+
+  .print-thumb {
+    width: 72pt;
+    height: 72pt;
+    object-fit: cover;
+    border-radius: 4pt;
+    border: 0.5pt solid #d1d5db;
+  }
+
+  /* ── Overall risk ─────────────────────────────────────────────────────── */
+  .print-overall {
+    display: flex;
+    align-items: baseline;
+    gap: 8pt;
+    margin-bottom: 12pt;
+    padding: 6pt 10pt;
+    background: #f9fafb;
+    border: 0.5pt solid #e5e7eb;
+    border-radius: 4pt;
+    clear: both;
+  }
+
+  .print-overall-label {
+    font-family: Arial, sans-serif;
+    font-size: 8.5pt;
+    color: #6b7280;
+    font-weight: 500;
+  }
+
+  .print-overall-badge {
+    font-family: Arial, sans-serif;
+    font-size: 10pt;
+    font-weight: 700;
+  }
+
+  /* ── Score bars ───────────────────────────────────────────────────────── */
+  .print-scores {
+    display: flex;
+    flex-direction: column;
+    gap: 8pt;
+    margin-bottom: 14pt;
+  }
+
+  .print-score-row {
+    display: flex;
+    flex-direction: column;
+    gap: 3pt;
+  }
+
+  .print-score-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+
+  .print-score-label {
+    font-family: Arial, sans-serif;
+    font-size: 8.5pt;
+    font-weight: 600;
+    color: #1f2937;
+  }
+
+  .print-score-value {
+    font-family: "Courier New", monospace;
+    font-size: 8pt;
+    font-weight: 700;
+  }
+
+  .print-bar-track {
+    width: 100%;
+    height: 6pt;
+    background: #e5e7eb;
+    border-radius: 3pt;
+    overflow: hidden;
+  }
+
+  .print-bar-fill {
+    height: 100%;
+    border-radius: 3pt;
+    transition: none;
+  }
+
+  /* ── Reasoning ────────────────────────────────────────────────────────── */
+  .print-reasoning {
+    margin-bottom: 14pt;
+  }
+
+  .print-section-heading {
+    font-family: Arial, sans-serif;
+    font-size: 9.5pt;
+    font-weight: 700;
+    color: #312e81;
+    margin: 0 0 8pt;
+    text-transform: uppercase;
+    letter-spacing: 0.5pt;
+  }
+
+  .print-indicator-block {
+    margin-bottom: 8pt;
+    padding: 6pt 8pt;
+    border-left: 2pt solid #c7d2fe;
+    background: #f5f3ff;
+  }
+
+  .print-indicator-block strong {
+    font-family: Arial, sans-serif;
+    font-size: 8.5pt;
+    font-weight: 700;
+    color: #1e1b4b;
+    display: block;
+    margin-bottom: 2pt;
+  }
+
+  .print-threshold {
+    font-size: 8pt;
+    color: #374151;
+    margin: 0 0 4pt;
+    font-family: Georgia, serif;
+    font-style: italic;
+  }
+
+  .print-tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4pt;
+  }
+
+  .print-tag-group {
+    font-family: "Courier New", monospace;
+    font-size: 7pt;
+    color: #4b5563;
+    background: #ede9fe;
+    padding: 1pt 4pt;
+    border-radius: 2pt;
+  }
+
+  /* ── AI Summary ───────────────────────────────────────────────────────── */
+  .print-summary {
+    margin-bottom: 14pt;
+    padding: 8pt 10pt;
+    background: #eff6ff;
+    border: 0.5pt solid #bfdbfe;
+    border-radius: 4pt;
+  }
+
+  .print-summary p {
+    font-size: 8.5pt;
+    color: #1e3a5f;
+    margin: 0;
+    font-family: Georgia, serif;
+    font-style: italic;
+    line-height: 1.6;
+  }
+
+  /* ── Disclaimer ───────────────────────────────────────────────────────── */
+  .print-disclaimer {
+    margin: 0 24pt;
+    padding: 8pt 10pt;
+    background: #fef3c7;
+    border: 0.75pt solid #f59e0b;
+    border-radius: 4pt;
+    page-break-inside: avoid;
+  }
+
+  .print-disclaimer strong {
+    font-family: Arial, sans-serif;
+    font-size: 8pt;
+    font-weight: 700;
+    color: #78350f;
+    display: block;
+    margin-bottom: 4pt;
+    text-transform: uppercase;
+    letter-spacing: 0.5pt;
+  }
+
+  .print-disclaimer p {
+    font-size: 7.5pt;
+    color: #451a03;
+    margin: 0;
+    font-family: Arial, sans-serif;
+    line-height: 1.5;
+  }
+
+  /* ── Footer ───────────────────────────────────────────────────────────── */
+  .print-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8pt 24pt;
+    margin-top: 8pt;
+    border-top: 0.5pt solid #e5e7eb;
+    font-family: Arial, sans-serif;
+    font-size: 7.5pt;
+    color: #9ca3af;
+  }
+
+  /* ── Page breaks ──────────────────────────────────────────────────────── */
+  .print-record-section {
+    page-break-before: auto;
+  }
+
+  .print-disclaimer {
+    page-break-before: auto;
+  }
+}

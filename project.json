@@ -1,0 +1,26 @@
+{
+  "overview": "OcuScreen+ is a web-based eye health screening prototype that analyzes eye images to detect early visual indicators of potential medical conditions. It examines the sclera, conjunctiva, and cornea for signs of jaundice, anemia, and corneal arcus — providing explainable scores, LLM-generated health alerts, calibration support, side-by-side comparison, and PDF/JSON export. Supports both guest (stateless) and logged-in (history-saving) modes.",
+  "features": [
+    "Camera capture and file upload with batch support",
+    "Eye region analysis: sclera, conjunctiva, cornea",
+    "Jaundice, anemia, and corneal arcus detection scoring",
+    "Explainable logic — reasoning shown alongside every score",
+    "LLM-generated plain-language health alerts (auto, manual, toggleable)",
+    "White-patch calibration for cross-lighting stability",
+    "Side-by-side compare mode for any two screenings",
+    "PDF and JSON export of screening reports",
+    "Optional login with screening history, plus full guest/stateless mode",
+    "Non-diagnostic framing with medical disclaimers throughout"
+  ],
+  "category": "health-research-tools",
+  "tags": [
+    "health",
+    "eye-screening",
+    "image-analysis",
+    "explainable-ai",
+    "medical",
+    "research",
+    "ocuscreen"
+  ],
+  "last_updated": "2026-05-11T18:40:51.858Z"
+}

@@ -1,0 +1,80 @@
+// Version: 1.0.0
+type AnalysisResult__157842152 =
+  {
+    anemia : IndicatorScore__331138766;
+    calibrationApplied : Bool;
+    cornealArcus : IndicatorScore__331138766;
+    jaundice : IndicatorScore__331138766
+  };
+type ConfidenceLevel__510099660 = {#high; #low; #medium};
+type Data__80296667<K, V> =
+  {var count : Nat__1040412405; kvs : [var ?(K, V)]};
+type ExternalBlob__671167343 = Blob;
+type IndicatorScore__331138766 =
+  {
+    confidence : ConfidenceLevel__510099660;
+    measurements : [Text];
+    regionsAnalyzed : [Text];
+    score : Nat;
+    thresholdComparison : Text
+  };
+type Internal__41346355<K, V> =
+  {children : [var ?Node__1000929467<K, V>]; data : Data__80296667<K, V>};
+type Leaf__712614010<K, V> = {data : Data__80296667<K, V>};
+type List__529703492<T> =
+  {
+    var blockIndex : Nat__1040412405;
+    var blocks : [var [var ?T]];
+    var elementIndex : Nat__1040412405
+  };
+type List__560604548<T> = List__529703492<T>;
+type Map__222667396<K, V> = Map__912772452<K, V>;
+type Map__709709801<K, V> =
+  {var root : Node__1000929467<K, V>; var size : Nat__1040412405};
+type Map__912772452<K, V> = Map__709709801<K, V>;
+type Nat__1040412405 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__1000929467<K, V> =
+  {#internal : Internal__41346355<K, V>; #leaf : Leaf__712614010<K, V>};
+type ScreeningId__610957882 = Nat;
+type ScreeningRecord__713701353 =
+  {
+    calibrationBlob : ?ExternalBlob__671167343;
+    createdAt : Timestamp__301639476;
+    id : ScreeningId__610957882;
+    imageBlob : ExternalBlob__671167343;
+    llmSummary : ?Text;
+    result : AnalysisResult__157842152;
+    sessionId : SessionId__1052913375;
+    userId : UserId__158757552
+  };
+type SessionId__1052913375 = Text;
+type Timestamp__301639476 = Int;
+type UserId__158757552 = Principal;
+type UserRole__1073662873 = {#admin; #guest; #user};
+type UserSettings__451559232 = {autoGenerateSummary : Bool};
+actor {
+  stable accessControlState :
+    {
+      var adminAssigned : Bool;
+      userRoles : Map__222667396<Principal, UserRole__1073662873>
+    };
+  stable openAIKeys :
+    {
+      var root : Node__1000929467<Principal, Text>;
+      var size : Nat__1040412405
+    };
+  stable screeningState : {var nextScreeningId : Nat};
+  stable screenings :
+    {
+      var root :
+        Node__1000929467<UserId__158757552,
+                          List__560604548<ScreeningRecord__713701353>>;
+      var size : Nat__1040412405
+    };
+  stable settingsStore :
+    {
+      var root : Node__1000929467<UserId__158757552, UserSettings__451559232>;
+      var size : Nat__1040412405
+    }
+};
